@@ -89,7 +89,7 @@ final class Ui {
     }
 
     static void click() {
-        MinecraftClient.getInstance().getSoundManager().play(PositionedSoundInstance.master((SoundEvents.UI_BUTTON_CLICK, 1f));
+        MinecraftClient.getInstance().getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1f));
     }
 
     private static String[] glyph(char c) {
