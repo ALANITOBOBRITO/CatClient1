@@ -12,3 +12,14 @@ jobs:
       - run: gradle build
       - uses: actions/upload-artifact@v4
         with: { name: CatClient, path: build/libs/*.jar }
+  launcher:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install pyinstaller==6.16.0
+      - run: pyinstaller --onefile --windowed --name CatClientLauncher launcher/launcher.py
+      - uses: actions/upload-artifact@v4
+        with: { name: CatClientLauncher, path: dist/*.exe }
+
