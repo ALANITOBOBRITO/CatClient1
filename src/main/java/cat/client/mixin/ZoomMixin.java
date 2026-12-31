@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ZoomMixin {
     @Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
     private void zoom(Camera camera, float delta, boolean changing, CallbackInfoReturnable<Float> cir) {
-        if (CatClient.zoomKey.isPressed() && CatClient.config.mods.get("Zoom").on)
-            cir.setReturnValue(cir.getReturnValue() / 4f);
+        float factor = CatClient.zoomFactor();
+        if (factor > 1f) cir.setReturnValue(cir.getReturnValue() / factor);
     }
 }
