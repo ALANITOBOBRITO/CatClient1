@@ -13,13 +13,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: CatClient, path: build/libs/*.jar }
   launcher:
+    needs: build
+    if: always()
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
-      - run: pip install pyinstaller==6.16.0
-      - run: pyinstaller --onefile --windowed --name CatClientLauncher launcher/launcher.py
+      - run: mkdir -p launcher/mod && echo "Cat Client" > launcher/mod/info.txt
+        shell: bash
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: CatClient, path: launcher/mod }
+      - run: pip install pyinstaller==6.16.0 pygame-ce==2.5.9
+      - run: pyinstaller --onefile --windowed --name CatClientLauncher --add-data "font.ttf;." --add-data "font-licencja.txt;." --add-data "mod;mod" launcher.py
+        working-directory: launcher
       - uses: actions/upload-artifact@v4
-        with: { name: CatClientLauncher, path: dist/*.exe }
+        with: { name: CatClientLauncher, path: launcher/dist/*.exe }
+
 
