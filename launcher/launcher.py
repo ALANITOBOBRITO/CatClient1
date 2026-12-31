@@ -61,12 +61,16 @@ def play():
         except OSError: error("Otwórz Minecraft Launcher ręcznie.")
 
 root = tk.Tk(); root.title("Cat Client"); root.geometry("640x420"); root.resizable(False, False); root.config(bg=BG)
-left = tk.Frame(root, bg=CARD); left.place(x=20, y=20, width=220, height=380)
+back = tk.Canvas(root, width=640, height=420, highlightthickness=0); back.place(x=0, y=0)
+for y in range(420):
+    t = y / 420
+    back.create_line(0, y, 640, y, fill="#%02x%02x%02x" % (int(20 + 38 * t), int(16 + 20 * t), int(31 + 81 * t)))
+back.create_text(440, 55, text="CAT CLIENT", fill=FG, font=("Segoe UI", 30, "bold"))
+back.create_text(440, 100, text="Minecraft 1.21.11 • Fabric", fill=HOVER, font=("Segoe UI", 11))
+left = tk.Frame(root, bg=CARD, highlightthickness=2, highlightbackground=ACC); left.place(x=20, y=20, width=220, height=380)
 nick = tk.Entry(left, justify="center", bg=BG, fg=FG, insertbackground=FG, relief="flat", font=("Segoe UI", 13))
 nick.pack(fill="x", padx=16, pady=16, ipady=5); nick.bind("<Return>", skin)
 view = tk.Label(left, bg=CARD, fg=FG, text="Wpisz nick i naciśnij Enter", wraplength=180); view.pack(expand=True)
-tk.Label(root, text="CAT CLIENT", bg=BG, fg=FG, font=("Segoe UI", 30, "bold")).place(x=270, y=30)
-tk.Label(root, text="Minecraft 1.21.11 • Fabric", bg=BG, fg=HOVER, font=("Segoe UI", 11)).place(x=273, y=90)
 ram = tk.Scale(root, from_=2, to=12, orient="horizontal", label="RAM (GB)", bg=BG, fg=FG,
                troughcolor=CARD, activebackground=ACC, highlightthickness=0); ram.place(x=270, y=140, width=340)
 button(root, "Dodaj mody", add_mods).place(x=270, y=230, width=340, height=40)

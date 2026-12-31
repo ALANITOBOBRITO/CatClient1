@@ -1,3 +1,3 @@
-{"schemaVersion":1,"id":"catclient","version":"0.1.0","name":"Cat Client","environment":"client",
+{"schemaVersion":1,"id":"catclient","version":"0.3.0","name":"Cat Client","environment":"client",
 "entrypoints":{"client":["cat.client.CatClient"]},"mixins":["catclient.mixins.json"],
 "depends":{"minecraft":"1.21.11","fabricloader":">=0.18.1","fabric-api":"*","java":">=21"}}

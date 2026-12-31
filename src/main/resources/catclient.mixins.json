@@ -1,1 +1,1 @@
-{"required":true,"package":"cat.client.mixin","compatibilityLevel":"JAVA_21","client":["ZoomMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"cat.client.mixin","compatibilityLevel":"JAVA_21","client":["ZoomMixin","LookMixin","CameraMixin"],"injectors":{"defaultRequire":1}}
